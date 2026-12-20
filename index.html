@@ -711,7 +711,7 @@
      lock.waitLock(30000);
      try {
        const d = JSON.parse(e.postData.contents);
-       if (d._honey) return ContentService.createJsonOutput({ result: "skipped" });
+       if (d._honey) return ContentService.createJSONOutput({ result: "skipped" });
        const ss = SpreadsheetApp.getActiveSpreadsheet();
        const sheet = ss.getSheetByName("Responses") || ss.insertSheet("Responses");
        if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
@@ -721,9 +721,9 @@
          t(d.expertise_secondary, 300), t(d.relevant_experience, 1500), t(d.prior_judging, 120),
          t(d.availability, 300), t(d.availability_notes, 300), t(d.judging_format, 80),
          t(d.willing_to_mentor, 10), t(d.why_strong_judge, 1500), t(d.valued_aspects, 1500)]);
-       return ContentService.createJsonOutput({ result: "success" });
+       return ContentService.createJSONOutput({ result: "success" });
      } catch (err) {
-       return ContentService.createJsonOutput({ result: "error", error: String(err) });
+       return ContentService.createJSONOutput({ result: "error", error: String(err) });
      } finally {
        lock.releaseLock();
      }
