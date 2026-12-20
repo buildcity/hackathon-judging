@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Judge &amp; Mentor Interest — Build City</title>
+<meta name="description" content="Apply to judge or mentor at Build City hackathons in New York. Live demos, working products, and the builders shaping what's next." />
+<meta name="theme-color" content="#E9E1CD" />
+<meta property="og:title" content="Judge &amp; Mentor Interest — Build City" />
+<meta property="og:description" content="Front-row seat to what's being built. Apply to judge or mentor at the next Build City hackathon." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230667DC'/><rect x='26' y='26' width='48' height='48' fill='%23F7F3EA'/></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#E9E1CD; --card:#F4EFE3; --ink:#322E25; --muted:#655D4F; --soft:#4A443A;
+    --blue:#0667DC; --blue-soft:#D6E6FB; --on-blue:#F7F3EA; --line:rgba(50,46,37,.22);
+    --danger:#A83224;
+    --mono:'IBM Plex Mono','Courier New',monospace;
+    --head:Arial,Helvetica,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font:15px/1.55 var(--mono);
+    -webkit-text-size-adjust:100%;
+  }
+  ::selection{background:var(--blue);color:var(--on-blue)}
+  a{color:var(--blue);text-underline-offset:3px}
+  :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+  .band{height:10px;background:repeating-linear-gradient(90deg,var(--blue) 0 10px,rgba(6,103,220,.25) 10px 15px)}
+
+  /* ---------- header ---------- */
+  header.top{border-bottom:2px solid var(--ink);background:var(--paper);position:sticky;top:0;z-index:5}
+  header.top .wrap{display:flex;align-items:center;gap:18px;padding-top:12px;padding-bottom:12px}
+  header.top .bc{height:36px;width:auto;display:block}
+  footer .bc{height:34px;width:auto;display:block;margin-bottom:12px}
+  nav.main{display:flex;gap:6px;margin-left:auto}
+  nav.main a{
+    font:600 12px var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;
+    color:var(--ink);border:1.5px solid var(--ink);padding:5px 10px;background:var(--card);white-space:nowrap;
+  }
+  nav.main a.rsvp{background:var(--blue);border-color:var(--blue);color:var(--on-blue)}
+  @media(max-width:639px){
+    header.top{position:static}
+    header.top .wrap{flex-direction:column;align-items:flex-start;gap:10px}
+    nav.main{margin-left:0;width:calc(100% + 16px);overflow-x:auto;scrollbar-width:none;padding-right:16px}
+    nav.main::-webkit-scrollbar{display:none}
+    nav.main a{flex:none}
+    nav.main a.rsvp{order:-1}
+  }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-block;font:600 14px var(--mono);text-decoration:none;
+    padding:10px 16px;border:2px solid var(--blue);color:var(--blue);background:transparent;
+    cursor:pointer;transition:background .12s;
+  }
+  .btn.solid{background:var(--blue);color:var(--on-blue)}
+  .btn:hover{background:var(--blue-soft)}
+  .btn.solid:hover{background:#0558BC}
+
+  /* ---------- headings ---------- */
+  h1,h2,h3{font-family:var(--head);font-weight:700;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05;margin:0}
+  h1{font-size:clamp(34px,7vw,58px);letter-spacing:-.03em}
+  h2{font-size:clamp(24px,5vw,36px)}
+  h3{font-size:18px;text-transform:none;letter-spacing:-.01em;line-height:1.2}
+  p{margin:0 0 10px}
+  .kicker{font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:8px}
+  .muted{color:var(--muted)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:44px 0 10px}
+  .hero .grid{display:grid;gap:28px}
+  .hero .sub{font-size:15.5px;color:var(--soft);max-width:34em;margin:16px 0 18px}
+  .hero .small{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .spec{
+    border:2px solid var(--ink);background:var(--card);align-self:start;
+  }
+  .spec .spec-head{
+    padding:10px 14px;border-bottom:2px solid var(--ink);
+    font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
+  }
+  .spec ol{list-style:none;margin:0;padding:0}
+  .spec li{
+    display:flex;gap:14px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:13px;
+  }
+  .spec li:last-child{border-bottom:none}
+  .spec li b{flex:none;width:64px;color:var(--blue);font-weight:600}
+  .spec li span{color:var(--soft)}
+  @media(min-width:860px){
+    .hero .grid{grid-template-columns:1.15fr 1fr;align-items:center;gap:40px}
+  }
+
+  section{padding:38px 0 6px}
+  .head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  .head a{font-size:13px;font-weight:600}
+  .lede{color:var(--soft);max-width:40em;margin-bottom:22px}
+
+  /* ---------- cards ---------- */
+  .cards{display:grid;gap:12px;grid-template-columns:1fr}
+  @media(min-width:860px){.cards{grid-template-columns:repeat(3,1fr)}}
+  .card{background:var(--card);border:2px solid var(--ink);padding:16px 18px;display:flex;flex-direction:column}
+  .card h3{margin-bottom:4px}
+  .card .when{font-size:12.5px;font-weight:600;color:var(--blue);margin-bottom:10px}
+  .card p{font-size:14px;color:var(--soft)}
+
+  /* ---------- proof band ---------- */
+  .proof{background:var(--blue);color:var(--on-blue);margin-top:38px;padding:30px 0 20px}
+  .proof .nums{display:grid;gap:18px;grid-template-columns:1fr}
+  @media(min-width:640px){.proof .nums{grid-template-columns:repeat(3,1fr)}}
+  .proof .n{font-family:var(--head);font-weight:700;font-size:56px;line-height:1;letter-spacing:-.03em}
+  .proof .l{font-size:13.5px;margin-top:6px;max-width:22em}
+  .proof .src{font-size:11.5px;opacity:.8;margin-top:18px}
+
+  /* ---------- rubric rows ---------- */
+  .rubric{border:2px solid var(--ink);background:var(--card)}
+  .rubric .row{display:grid;grid-template-columns:56px 240px 1fr;gap:14px;align-items:baseline;padding:14px 18px;border-bottom:2px solid var(--ink)}
+  .rubric .row:last-child{border-bottom:none}
+  .rubric .num{font-family:var(--head);font-weight:700;font-size:24px;color:var(--blue);line-height:1}
+  .rubric .name{font-family:var(--head);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.25}
+  .rubric .desc{font-size:13.5px;color:var(--soft)}
+  @media(max-width:760px){
+    .rubric .row{grid-template-columns:44px 1fr;gap:2px 14px;padding:12px 14px}
+    .rubric .desc{grid-column:2}
+  }
+
+  /* ---------- form ---------- */
+  .form-shell{background:var(--card);border:2px solid var(--ink);padding:28px}
+  @media(max-width:620px){.form-shell{padding:20px 14px}}
+  .form-intro{margin-bottom:30px;padding-bottom:24px;border-bottom:2px solid var(--ink)}
+  .form-intro p{color:var(--soft);font-size:14px;margin:0}
+  .req{color:var(--blue);font-weight:700}
+
+  fieldset{border:none;margin-bottom:36px}
+  fieldset:last-of-type{margin-bottom:22px}
+  legend{
+    font-family:var(--head);font-weight:700;font-size:19px;text-transform:uppercase;
+    letter-spacing:-.01em;padding:0;margin-bottom:4px;float:left;width:100%;
+  }
+  .fs-tag{display:block;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+  .fs-sub{color:var(--muted);font-size:13px;margin-bottom:20px;clear:both;padding-top:4px}
+
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;clear:both}
+  .fields .full{grid-column:1/-1}
+  @media(max-width:620px){.fields{grid-template-columns:1fr}}
+
+  .field label{display:block;font-size:13px;font-weight:600;margin-bottom:7px;text-transform:uppercase;letter-spacing:.05em}
+  .field label .opt{color:var(--muted);font-weight:400;text-transform:none;letter-spacing:0}
+  .field input[type=text],.field input[type=email],.field input[type=tel],.field input[type=url],
+  .field select,.field textarea{
+    width:100%;background:#FFFDF6;border:2px solid var(--ink);
+    color:var(--ink);padding:10px 12px;font:14px var(--mono);
+    transition:border-color .12s;outline:none;
+  }
+  .field textarea{resize:vertical;min-height:104px;line-height:1.55}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue)}
+  .field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.75}
+  .field select{
+    appearance:none;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' stroke='%23322E25' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat;background-position:right 12px center;
+    padding-right:36px;cursor:pointer;
+  }
+  .field select:invalid{color:var(--muted)}
+  .hint{font-size:12px;color:var(--muted);margin-top:6px}
+  .err-msg{display:none;font-size:12px;color:var(--danger);margin-top:6px;font-weight:600}
+  .field.invalid .err-msg{display:block}
+  .field.invalid input,.field.invalid select,.field.invalid textarea{border-color:var(--danger)}
+  .char-count{font-size:11px;color:var(--muted);text-align:right;margin-top:4px}
+
+  /* chips */
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{position:relative;display:inline-flex}
+  .chip input{position:absolute;opacity:0;inset:0;pointer-events:none}
+  .chip span{
+    display:inline-flex;align-items:center;padding:6px 13px;
+    border:1.5px solid var(--ink);color:var(--soft);font-size:13px;font-weight:500;
+    cursor:pointer;user-select:none;transition:background .12s;white-space:nowrap;
+  }
+  .chip span:hover{background:var(--blue-soft)}
+  .chip input:checked + span{background:var(--blue);border-color:var(--blue);color:var(--on-blue);font-weight:600}
+  .chip input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+  .chips.invalid .chip span{border-color:var(--danger)}
+
+  /* radios */
+  .radio-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .radio-row.two{grid-template-columns:repeat(2,1fr);max-width:440px}
+  @media(max-width:620px){.radio-row{grid-template-columns:1fr}.radio-row.two{grid-template-columns:1fr 1fr}}
+  .radio-opt{position:relative;display:block}
+  .radio-opt input{position:absolute;opacity:0;inset:0;pointer-events:none}
+  .radio-opt .box{
+    display:flex;flex-direction:column;gap:2px;padding:12px 14px;
+    border:2px solid var(--ink);cursor:pointer;transition:background .12s;background:#FFFDF6;
+  }
+  .radio-opt .box b{font-size:13.5px;font-weight:700}
+  .radio-opt .box small{font-size:11.5px;color:var(--muted)}
+  .radio-opt .box:hover{background:var(--blue-soft)}
+  .radio-opt input:checked + .box{background:var(--blue);border-color:var(--blue)}
+  .radio-opt input:checked + .box b{color:var(--on-blue)}
+  .radio-opt input:checked + .box small{color:var(--on-blue);opacity:.85}
+  .radio-opt input:focus-visible + .box{outline:2px solid var(--blue);outline-offset:2px}
+  .radio-row.invalid .radio-opt .box{border-color:var(--danger)}
+
+  .hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
+
+  /* submit */
+  .form-footer{border-top:2px solid var(--ink);padding-top:22px;margin-top:4px}
+  .privacy-note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.6}
+  .btn-submit{
+    width:100%;background:var(--blue);color:var(--on-blue);border:2px solid var(--blue);
+    font:700 15px var(--head);text-transform:uppercase;letter-spacing:.04em;
+    padding:14px;cursor:pointer;transition:background .12s;
+  }
+  .btn-submit:hover:not(:disabled){background:#0558BC}
+  .btn-submit:disabled{opacity:.6;cursor:not-allowed}
+  .form-alert{display:none;border:2px solid var(--danger);padding:12px 16px;font-size:13.5px;margin-bottom:20px;background:#F6E4DE;color:var(--danger)}
+  .form-alert.error{display:block}
+  .form-alert.error a{color:var(--danger)}
+
+  /* success */
+  #successPanel{display:none;text-align:center;padding:36px 8px;background:var(--blue-soft);border:2px solid var(--blue)}
+  #successPanel .mark{
+    width:60px;height:60px;border:2px solid var(--blue);background:var(--blue);
+    color:var(--on-blue);margin:0 auto 20px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--head);font-weight:700;font-size:30px;
+  }
+  #successPanel h3{font-size:22px;text-transform:uppercase;margin-bottom:10px}
+  #successPanel p{color:var(--soft);max-width:440px;margin:0 auto 20px;font-size:14px}
+
+  /* ---------- faq ---------- */
+  .faq details{border:2px solid var(--ink);background:var(--card);margin-bottom:10px}
+  .faq summary{
+    cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;
+    gap:14px;padding:14px 18px;font:600 14.5px var(--mono);
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:22px;color:var(--blue);font-weight:600;flex:none;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq .faq-body{padding:0 18px 16px;color:var(--soft);font-size:13.5px}
+
+  /* ---------- footer ---------- */
+  footer{margin-top:48px;padding:22px 0 36px;border-top:2px solid var(--ink);font-size:13px;color:var(--muted)}
+  footer .links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-bottom:14px}
+  footer .links a{font-weight:600;text-decoration:none}
+  footer .links a:hover{text-decoration:underline}
+  footer .fine{font-size:12px}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+<div class="band" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a href="#top" aria-label="Build City">
+      <img class="bc" src="img/build-city-logo-blue.png" alt="Build City" width="157" height="36" />
+    </a>
+    <nav class="main" aria-label="Site">
+      <a href="#why">Why judge</a>
+      <a href="#criteria">The rubric</a>
+      <a href="#faq">FAQ</a>
+      <a href="#apply" class="rsvp">Apply now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <div class="hero">
+    <div class="wrap grid">
+      <div>
+        <div class="kicker">New York · Judge &amp; Mentor Interest</div>
+        <h1>Judge the next generation of builders.</h1>
+        <p class="sub">
+          Build City hackathons are one-night buildathons where founders, developers, students, and
+          creators ship working products — live demos, not slide decks. We're looking for judges and
+          mentors who've been in the arena.
+        </p>
+        <a class="btn solid" href="#apply">Apply to judge →</a>
+        <a class="btn" href="https://luma.com/1fn0eg53">Upcoming hackathon →</a>
+        <p class="small">One evening · judging certificate + community spotlight · in-person NYC, virtual &amp; hybrid slots open</p>
+      </div>
+      <div class="spec" aria-label="Schedule for this hackathon">
+        <div class="spec-head">This hackathon · evening schedule</div>
+        <ol>
+          <li><b>5:00 PM</b><span>Doors &amp; check-in — meet the room, teams form</span></li>
+          <li><b>5:15 PM</b><span>Kickoff — build rules, judging criteria, demo format</span></li>
+          <li><b>5:40 PM</b><span>Build — mentors circulate to unblock teams</span></li>
+          <li><b>7:10 PM</b><span>Submission freeze — projects locked</span></li>
+          <li><b>7:15 PM</b><span>Live demos — working product, judged in the room</span></li>
+          <li><b>7:45 PM</b><span>Judges deliberate while the room networks</span></li>
+          <li><b>7:55 PM</b><span>Winners announced, certificates presented</span></li>
+          <li><b>8:00–9:00 PM</b><span>Networking</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section id="why">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="kicker">01 / Why join the panel</div>
+          <h2>More than a scoring badge.</h2>
+        </div>
+      </div>
+      <p class="lede">
+        Judges at Build City are part of the show — you talk to teams during the build, watch the
+        demos live, and your name goes on the winners.
+      </p>
+      <div class="cards">
+        <div class="card">
+          <h3>Shape what gets built</h3>
+          <div class="when">direct leverage</div>
+          <p>Your feedback lands the same night teams demo. Judges routinely redirect a product's next iteration.</p>
+        </div>
+        <div class="card">
+          <h3>Room full of operators</h3>
+          <div class="when">the NYC builder network</div>
+          <p>Builders, founders, investors, and sponsors share the floor. Judging puts you at the center of it.</p>
+        </div>
+        <div class="card">
+          <h3>Front-row to innovation</h3>
+          <div class="when">before it's mainstream</div>
+          <p>See what teams ship with the newest tools — AI app builders, on-chain rails, and whatever's next.</p>
+        </div>
+        <div class="card">
+          <h3>Official recognition</h3>
+          <div class="when">certificate + spotlight</div>
+          <p>Every judge receives a judging certificate, a spotlight in the community recap, and invites to future events.</p>
+        </div>
+        <div class="card">
+          <h3>Light commitment</h3>
+          <div class="when">one evening, 30–45 min judging</div>
+          <p>Judging happens in a focused window while the room networks. No weeklong review cycles or homework.</p>
+        </div>
+        <div class="card">
+          <h3>Mentor, too</h3>
+          <div class="when">optional add-on</div>
+          <p>Want more than a scoring card? Mentor teams during the build window — scope, product, demo readiness.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PROOF BAND ================= -->
+  <div class="proof">
+    <div class="wrap">
+      <div class="nums">
+        <div><div class="n">50+</div><div class="l">builders per event, all levels, teams of up to 4</div></div>
+        <div><div class="n">1</div><div class="l">night from idea lock to working demo, live in the room</div></div>
+        <div><div class="n">45<span style="font-size:28px">min</span></div><div class="l">judging window — deliberate while builders network</div></div>
+      </div>
+      <div class="src">Typical Build City buildathon format · schedule varies by event</div>
+    </div>
+  </div>
+
+  <!-- ================= CRITERIA ================= -->
+  <section id="criteria">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="kicker">02 / The rubric</div>
+          <h2>What we score projects on.</h2>
+        </div>
+      </div>
+      <p class="lede">
+        Every demo is scored on five axes. When you apply, tell us which of these you weigh heaviest —
+        that's how we balance the panel.
+      </p>
+      <div class="rubric">
+        <div class="row">
+          <span class="num">01</span>
+          <span class="name">Innovation &amp; originality</span>
+          <span class="desc">Is this a genuinely new idea, or a fresh take on an old problem? Novelty of approach counts, not just novelty of tech.</span>
+        </div>
+        <div class="row">
+          <span class="num">02</span>
+          <span class="name">Execution &amp; working demo</span>
+          <span class="desc">Does it actually run? A scrappy product that works beats a polished deck that doesn't. Live demos only.</span>
+        </div>
+        <div class="row">
+          <span class="num">03</span>
+          <span class="name">Problem &amp; user fit</span>
+          <span class="desc">Is this a real problem for a real user? Does the solution match who it's for and why it matters?</span>
+        </div>
+        <div class="row">
+          <span class="num">04</span>
+          <span class="name">Craft &amp; design</span>
+          <span class="desc">Attention to UX, interface, and the details that make a demo feel finished rather than assembled.</span>
+        </div>
+        <div class="row">
+          <span class="num">05</span>
+          <span class="name">Story &amp; pitch</span>
+          <span class="desc">Can the team tell you who it's for, what it does, and why it matters in one breath — then show you?</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FORM ================= -->
+  <section id="apply">
+    <div class="wrap">
+      <div class="form-shell">
+
+        <div class="form-intro">
+          <div class="kicker">03 / Apply</div>
+          <h2>Judge &amp; mentor interest form</h2>
+          <p style="margin-top:8px">Takes about 5 minutes. Organizers review every application and reach out within a few days of submission.</p>
+        </div>
+
+        <div id="formAlert" class="form-alert" role="alert"></div>
+
+        <form id="judgeForm" novalidate>
+
+          <!-- ============ 01 CONTACT ============ -->
+          <fieldset>
+            <span class="fs-tag">01 / Contact information</span>
+            <legend>Contact information</legend>
+            <p class="fs-sub">How the organizing team reaches you about panel assignments.</p>
+            <div class="fields">
+              <div class="field">
+                <label for="fullName">Full name <span class="req">*</span></label>
+                <input type="text" id="fullName" name="full_name" placeholder="Ada Lovelace" required autocomplete="name" />
+                <p class="err-msg">Please enter your full name.</p>
+              </div>
+              <div class="field">
+                <label for="email">Email <span class="req">*</span></label>
+                <input type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+                <p class="err-msg">Please enter a valid email address.</p>
+              </div>
+              <div class="field">
+                <label for="phone">Phone <span class="req">*</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required autocomplete="tel" />
+                <p class="err-msg">Please enter a phone number we can reach you at on event day.</p>
+              </div>
+              <div class="field">
+                <label for="orgTitle">Organization / title <span class="req">*</span></label>
+                <input type="text" id="orgTitle" name="organization_title" placeholder="Acme Ventures — Partner, or Independent Engineer" required />
+                <p class="err-msg">Please tell us where you work and in what role.</p>
+              </div>
+              <div class="field full">
+                <label for="links">LinkedIn / portfolio <span class="opt">(optional)</span></label>
+                <input type="url" id="links" name="linkedin_portfolio" placeholder="https://linkedin.com/in/you · https://yourwork.dev" />
+                <p class="hint">One or both. Anything that shows us your work.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ============ 02 BACKGROUND ============ -->
+          <fieldset>
+            <span class="fs-tag">02 / Professional background</span>
+            <legend>Professional background</legend>
+            <p class="fs-sub">We use this to build a balanced panel across technical and business tracks.</p>
+            <div class="fields">
+              <div class="field">
+                <label for="expertisePrimary">Primary domain expertise <span class="req">*</span></label>
+                <select id="expertisePrimary" name="expertise_primary" required>
+                  <option value="" disabled selected>Select your strongest domain</option>
+                  <option>Software Development</option>
+                  <option>AI / Machine Learning</option>
+                  <option>Data Science &amp; Analytics</option>
+                  <option>Web3 / Blockchain</option>
+                  <option>Product Management</option>
+                  <option>Design (UI / UX)</option>
+                  <option>Business &amp; Entrepreneurship</option>
+                  <option>Venture Capital / Investing</option>
+                  <option>Cybersecurity</option>
+                  <option>Cloud &amp; DevOps</option>
+                  <option>Hardware / IoT</option>
+                  <option>Marketing &amp; Community</option>
+                  <option>Other</option>
+                </select>
+                <p class="err-msg">Pick the domain you know deepest.</p>
+              </div>
+              <div class="field">
+                <label for="priorJudging">Prior judging or mentoring experience</label>
+                <select id="priorJudging" name="prior_judging">
+                  <option value="" disabled selected>Select one</option>
+                  <option>This would be my first time</option>
+                  <option>Judged 1–2 hackathons</option>
+                  <option>Judged 3+ hackathons</option>
+                  <option>Mentored teams, but never judged</option>
+                  <option>Regularly judge and mentor</option>
+                </select>
+                <p class="hint">First-timers welcome — the rubric keeps it fair.</p>
+              </div>
+              <div class="field full">
+                <label>Secondary domain expertise <span class="opt">(select all that apply)</span></label>
+                <div class="chips" id="secondaryChips">
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="Software Development" /><span>Software Dev</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="AI / ML" /><span>AI / ML</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="Data Science" /><span>Data Science</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="Web3 / Blockchain" /><span>Web3</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="Product" /><span>Product</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="UI/UX / Design" /><span>UI / UX</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="Business / Entrepreneurship" /><span>Business</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="VC / Investing" /><span>VC / Investing</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="Cybersecurity" /><span>Security</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="Cloud / DevOps" /><span>Cloud</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="Marketing / Community" /><span>Marketing</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="Hardware / IoT" /><span>Hardware</span></label>
+                </div>
+              </div>
+              <div class="field full">
+                <label for="experience">Relevant technical or industry experience</label>
+                <textarea id="experience" name="relevant_experience" maxlength="1500"
+                  placeholder="A few lines on what you've built, shipped, led, or invested in — and anything teams at this event would benefit from."></textarea>
+                <div class="char-count"><span id="expCount">0</span>/1500</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ============ 03 PARTICIPATION ============ -->
+          <fieldset>
+            <span class="fs-tag">03 / Event participation</span>
+            <legend>Event participation</legend>
+            <p class="fs-sub">Typical events run a single evening: doors and check-in, kickoff, build window, demos, judging, and networking.</p>
+            <div class="fields">
+              <div class="field full">
+                <label>Your availability — time blocks <span class="req">*</span></label>
+                <div class="chips" id="availabilityChips">
+                  <label class="chip"><input type="checkbox" name="availability" value="Morning (before 12 PM)" /><span>Morning</span></label>
+                  <label class="chip"><input type="checkbox" name="availability" value="Afternoon (12–5 PM)" /><span>Afternoon</span></label>
+                  <label class="chip"><input type="checkbox" name="availability" value="Evening (5–9 PM)" /><span>Evening</span></label>
+                  <label class="chip"><input type="checkbox" name="availability" value="Night (after 9 PM)" /><span>Night</span></label>
+                  <label class="chip"><input type="checkbox" name="availability" value="Full event" /><span>Full event</span></label>
+                  <label class="chip"><input type="checkbox" name="availability" value="Flexible / varies" /><span>Flexible / varies</span></label>
+                </div>
+                <p class="err-msg" id="availErr">Select at least one time block.</p>
+              </div>
+              <div class="field full">
+                <label for="availNotes">Specific time blocks you can commit to <span class="opt">(optional)</span></label>
+                <input type="text" id="availNotes" name="availability_notes" placeholder="e.g. Weeknights after 6 PM ET; Jan 12 confirmed; weekends free" />
+              </div>
+              <div class="field full">
+                <label>Preferred judging format <span class="req">*</span></label>
+                <div class="radio-row" id="formatRow">
+                  <label class="radio-opt">
+                    <input type="radio" name="judging_format" value="In-person (NYC)" />
+                    <span class="box"><b>In-person</b><small>On-site in New York City</small></span>
+                  </label>
+                  <label class="radio-opt">
+                    <input type="radio" name="judging_format" value="Virtual" />
+                    <span class="box"><b>Virtual</b><small>Remote judging via stream</small></span>
+                  </label>
+                  <label class="radio-opt">
+                    <input type="radio" name="judging_format" value="Hybrid" />
+                    <span class="box"><b>Hybrid</b><small>Mix of both, event-dependent</small></span>
+                  </label>
+                </div>
+                <p class="err-msg" id="formatErr">Choose a judging format.</p>
+              </div>
+              <div class="field full">
+                <label>Willing to mentor teams before judging? <span class="req">*</span></label>
+                <div class="radio-row two" id="mentorRow">
+                  <label class="radio-opt">
+                    <input type="radio" name="willing_to_mentor" value="Yes" />
+                    <span class="box"><b>Yes</b><small>Circulate during the build window</small></span>
+                  </label>
+                  <label class="radio-opt">
+                    <input type="radio" name="willing_to_mentor" value="No" />
+                    <span class="box"><b>No</b><small>Judging only</small></span>
+                  </label>
+                </div>
+                <p class="err-msg" id="mentorErr">Let us know yes or no.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ============ 04 MOTIVATION ============ -->
+          <fieldset>
+            <span class="fs-tag">04 / Motivation &amp; fit</span>
+            <legend>Motivation &amp; fit</legend>
+            <p class="fs-sub">The part we read closest. Specific beats generic.</p>
+            <div class="fields">
+              <div class="field full">
+                <label for="whyJudge">What makes you a strong judge for this hackathon? <span class="req">*</span></label>
+                <textarea id="whyJudge" name="why_strong_judge" maxlength="1500" required
+                  placeholder="Your lens: what you've shipped, judged, or backed that helps you call a great demo from a good one in minutes."></textarea>
+                <div class="char-count"><span id="whyCount">0</span>/1500</div>
+                <p class="err-msg">A sentence or two is all we need.</p>
+              </div>
+              <div class="field full">
+                <label for="valuedAspects">What aspects of innovation or execution do you value most?</label>
+                <textarea id="valuedAspects" name="valued_aspects" maxlength="1500"
+                  placeholder="e.g. Working product over polish; contrarian problem choice; teams that scope to what they can actually finish in one night."></textarea>
+                <div class="char-count"><span id="valCount">0</span>/1500</div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- honeypot -->
+          <div class="hp" aria-hidden="true">
+            <label for="company_website">Leave this field empty</label>
+            <input type="text" id="company_website" name="_honey" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-footer">
+            <button type="submit" class="btn-submit" id="submitBtn">Submit application</button>
+            <p class="privacy-note">
+              Your details are shared only with the Build City organizing team for judge and mentor
+              selection, and to contact you about this and future events. No spam, no lists.
+            </p>
+          </div>
+        </form>
+
+        <!-- success -->
+        <div id="successPanel" role="status">
+          <div class="mark" aria-hidden="true">✓</div>
+          <h3 id="successTitle">Application received.</h3>
+          <p id="successBody">Thanks — the Build City organizing team will review your application and get back to you within a few days.</p>
+          <button type="button" class="btn" id="againBtn">Submit another response</button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section id="faq">
+    <div class="wrap">
+      <div class="head">
+        <div>
+          <div class="kicker">04 / FAQ</div>
+          <h2>Before you apply.</h2>
+        </div>
+      </div>
+      <div class="faq" style="max-width:760px">
+        <details>
+          <summary>Do I need prior hackathon judging experience?</summary>
+          <p class="faq-body">No. We pair first-time judges with experienced ones and share the rubric before demos start. Domain expertise and a willingness to give direct, kind feedback matter more than a judging résumé.</p>
+        </details>
+        <details>
+          <summary>What's the actual time commitment?</summary>
+          <p class="faq-body">One evening. Doors open early evening; the judging window itself is roughly 30–45 minutes while teams network. If you opt in to mentoring, arrive by the build window — about 90 minutes before demos.</p>
+        </details>
+        <details>
+          <summary>Can I judge and mentor at the same event?</summary>
+          <p class="faq-body">Yes — select "Yes" on mentoring and we'll schedule your mentor rounds before the submission freeze so there's no conflict with judging.</p>
+        </details>
+        <details>
+          <summary>Do judges get to see projects before demos?</summary>
+          <p class="faq-body">You'll get the submission list (project name, one-line description, team, demo link) right after the submission freeze. Everything else happens live in the room.</p>
+        </details>
+        <details>
+          <summary>Is travel reimbursed?</summary>
+          <p class="faq-body">Not at this time. All events are in New York City and easily reachable by transit. Virtual judging slots are available if you're remote.</p>
+        </details>
+        <details>
+          <summary>What happens after I submit?</summary>
+          <p class="faq-body">The organizing team reviews applications on a rolling basis and confirms panel assignments by email a week or so before each event. Your application stays on file for future hackathons unless you ask us to remove it.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img class="bc" src="img/build-city-logo-blue.png" alt="Build City" width="148" height="34" />
+    <div class="links">
+      <a href="https://x.com/buidlcity">X @buidlcity</a>
+      <a href="https://www.instagram.com/build__city">Instagram</a>
+    </div>
+    <div class="fine">Build City · a community of builders in New York — research, collaborate, build and hang out.</div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   CONFIG — one line to change before deploying.
+
+   Submissions are stored as rows in a Google Sheet (that sheet
+   is the database: filter, sort, export CSV, share with the
+   organizing team). One-time setup, ~3 minutes:
+
+   1. Create a Google Sheet, e.g. "Build City — Judge Applications".
+   2. Extensions → Apps Script. Delete the boilerplate, paste the
+      doPost script below, save.
+   3. Deploy → New deployment → type: Web app
+        Execute as:      Me
+        Who has access:  Anyone
+      → Deploy → authorize when prompted.
+   4. Copy the Web app URL (ends in /exec) into SUBMIT_ENDPOINT.
+
+   Editing the script later? Deploy → Manage deployments →
+   pencil icon → Version: New version → Deploy.
+
+   ----------------- Apps Script -----------------
+
+   const HEADERS = ["Timestamp","Full Name","Email","Phone",
+     "Organization / Title","LinkedIn / Portfolio","Primary Expertise",
+     "Secondary Expertise","Experience","Prior Judging","Availability",
+     "Availability Notes","Judging Format","Willing to Mentor",
+     "Why Strong Judge","Valued Aspects"];
+
+   function doPost(e) {
+     const lock = LockService.getScriptLock();
+     lock.waitLock(30000);
+     try {
+       const d = JSON.parse(e.postData.contents);
+       if (d._honey) return ContentService.createJsonOutput({ result: "skipped" });
+       const ss = SpreadsheetApp.getActiveSpreadsheet();
+       const sheet = ss.getSheetByName("Responses") || ss.insertSheet("Responses");
+       if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
+       const t = (v, n) => String(v == null ? "" : v).slice(0, n);
+       sheet.appendRow([new Date(), t(d.full_name, 120), t(d.email, 120), t(d.phone, 40),
+         t(d.organization_title, 160), t(d.linkedin_portfolio, 300), t(d.expertise_primary, 80),
+         t(d.expertise_secondary, 300), t(d.relevant_experience, 1500), t(d.prior_judging, 120),
+         t(d.availability, 300), t(d.availability_notes, 300), t(d.judging_format, 80),
+         t(d.willing_to_mentor, 10), t(d.why_strong_judge, 1500), t(d.valued_aspects, 1500)]);
+       return ContentService.createJsonOutput({ result: "success" });
+     } catch (err) {
+       return ContentService.createJsonOutput({ result: "error", error: String(err) });
+     } finally {
+       lock.releaseLock();
+     }
+   }
+
+   (Already pasted an older version of this script? Replace it with this
+   one, then Deploy → Manage deployments → pencil → New version.)
+
+   ================================================ */
+const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/YOUR-DEPLOYMENT-ID/exec";
+
+(function () {
+  const form = document.getElementById("judgeForm");
+  const alertBox = document.getElementById("formAlert");
+  const submitBtn = document.getElementById("submitBtn");
+  const successPanel = document.getElementById("successPanel");
+
+  /* ---- char counters ---- */
+  [["experience", "expCount"], ["whyJudge", "whyCount"], ["valuedAspects", "valCount"]].forEach(([id, cnt]) => {
+    const el = document.getElementById(id), out = document.getElementById(cnt);
+    el.addEventListener("input", () => { out.textContent = el.value.length; });
+  });
+
+  /* ---- clear errors while typing ---- */
+  form.addEventListener("input", (e) => {
+    const field = e.target.closest(".field");
+    if (field) field.classList.remove("invalid");
+  });
+  form.addEventListener("change", (e) => {
+    if (e.target.name === "availability") document.getElementById("availabilityChips").classList.remove("invalid");
+    if (e.target.name === "judging_format") document.getElementById("formatRow").classList.remove("invalid");
+    if (e.target.name === "willing_to_mentor") document.getElementById("mentorRow").classList.remove("invalid");
+    const sel = e.target.closest(".field");
+    if (sel) sel.classList.remove("invalid");
+  });
+
+  function setError(el, bad) {
+    const field = el.closest(".field");
+    if (field) field.classList.toggle("invalid", bad);
+    return bad;
+  }
+
+  function validate() {
+    let firstBad = null;
+    const mark = (el, bad) => { if (setError(el, bad) && bad && !firstBad) firstBad = el; };
+
+    const name = document.getElementById("fullName");
+    mark(name, name.value.trim().length < 2);
+
+    const email = document.getElementById("email");
+    mark(email, !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim()));
+
+    const phone = document.getElementById("phone");
+    mark(phone, phone.value.replace(/\D/g, "").length < 7);
+
+    mark(document.getElementById("orgTitle"), document.getElementById("orgTitle").value.trim().length < 2);
+
+    mark(document.getElementById("expertisePrimary"), !document.getElementById("expertisePrimary").value);
+
+    const availChecked = document.querySelectorAll('#availabilityChips input:checked').length > 0;
+    document.getElementById("availabilityChips").classList.toggle("invalid", !availChecked);
+    if (!availChecked && !firstBad) firstBad = document.getElementById("availabilityChips");
+
+    const format = form.querySelector('input[name="judging_format"]:checked');
+    document.getElementById("formatRow").classList.toggle("invalid", !format);
+    if (!format && !firstBad) firstBad = document.getElementById("formatRow");
+
+    const mentor = form.querySelector('input[name="willing_to_mentor"]:checked');
+    document.getElementById("mentorRow").classList.toggle("invalid", !mentor);
+    if (!mentor && !firstBad) firstBad = document.getElementById("mentorRow");
+
+    mark(document.getElementById("whyJudge"), document.getElementById("whyJudge").value.trim().length < 10);
+
+    if (firstBad) {
+      firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+      const focusable = firstBad.querySelector("input,select,textarea") || firstBad;
+      if (focusable) focusable.focus({ preventScroll: true });
+      return false;
+    }
+    return true;
+  }
+
+  function showAlert(html) {
+    alertBox.innerHTML = html;
+    alertBox.classList.add("error");
+    alertBox.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+  function hideAlert() { alertBox.classList.remove("error"); alertBox.innerHTML = ""; }
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    hideAlert();
+    if (!validate()) return;
+
+    const honeypot = form.querySelector('input[name="_honey"]').value;
+    if (honeypot) { showSuccess(); return; }
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting…";
+
+    const data = {
+      full_name: val("fullName"),
+      email: val("email"),
+      phone: val("phone"),
+      organization_title: val("orgTitle"),
+      linkedin_portfolio: val("links") || "—",
+      expertise_primary: val("expertisePrimary"),
+      expertise_secondary: checked("expertise_secondary") || "—",
+      relevant_experience: val("experience") || "—",
+      prior_judging: val("priorJudging") || "Not specified",
+      availability: checked("availability"),
+      availability_notes: val("availNotes") || "—",
+      judging_format: radio("judging_format"),
+      willing_to_mentor: radio("willing_to_mentor"),
+      why_strong_judge: val("whyJudge"),
+      valued_aspects: val("valuedAspects") || "—",
+      submitted_at: new Date().toISOString(),
+    };
+
+    try {
+      const res = await fetch(SUBMIT_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(data),
+        redirect: "follow",
+      });
+      if (!res.ok && res.type !== "opaque") throw new Error("HTTP " + res.status);
+      showSuccess();
+    } catch (err) {
+      showAlert(
+        "Something went wrong sending your application. Please try again in a moment, " +
+        "or reach out to the Build City organizing team directly."
+      );
+      submitBtn.disabled = false;
+      submitBtn.textContent = "Submit application";
+    }
+  });
+
+  function val(id) { return document.getElementById(id).value.trim(); }
+  function checked(name) {
+    return [...form.querySelectorAll('input[name="' + name + '"]:checked')].map(i => i.value).join(", ");
+  }
+  function radio(name) {
+    const r = form.querySelector('input[name="' + name + '"]:checked');
+    return r ? r.value : "";
+  }
+
+  function showSuccess() {
+    const name = val("fullName").split(" ")[0] || "there";
+    document.getElementById("successTitle").textContent =
+      "Application received, " + name + ".";
+    form.style.display = "none";
+    document.getElementById("formAlert").style.display = "none";
+    successPanel.style.display = "block";
+    successPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  document.getElementById("againBtn").addEventListener("click", () => {
+    form.reset();
+    ["expCount", "whyCount", "valCount"].forEach(id => document.getElementById(id).textContent = "0");
+    successPanel.style.display = "none";
+    form.style.display = "block";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Submit application";
+    document.getElementById("apply").scrollIntoView({ behavior: "smooth" });
+  });
+})();
+</script>
+</body>
+</html>
