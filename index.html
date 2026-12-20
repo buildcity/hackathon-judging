@@ -849,13 +849,13 @@ const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Ud
     };
 
     try {
-      const res = await fetch(SUBMIT_ENDPOINT, {
+      await fetch(SUBMIT_ENDPOINT, {
         method: "POST",
+        mode: "no-cors",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
         body: JSON.stringify(data),
         redirect: "follow",
       });
-      if (!res.ok && res.type !== "opaque") throw new Error("HTTP " + res.status);
       showSuccess();
     } catch (err) {
       showAlert(
