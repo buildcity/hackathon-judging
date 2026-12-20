@@ -717,7 +717,7 @@ function doPost(e) {
      try {
        const d = JSON.parse(e.postData.contents);
        if (d._honey) return jsonOut({ result: "skipped" });
-       const ss = SpreadsheetApp.getActiveSpreadsheet();
+        const ss = SpreadsheetApp.openById("1Ig2sm9-wESgMLl4NL5CsCGCYWoCbQTiO350wP2nLKME"); // ← pin writes to "BuildCity- Judging Application"
        const sheet = ss.getSheetByName("Responses") || ss.insertSheet("Responses");
        if (sheet.getLastRow() === 0) sheet.appendRow(HEADERS);
        const t = (v, n) => String(v == null ? "" : v).slice(0, n);
