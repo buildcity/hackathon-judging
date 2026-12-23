@@ -10,7 +10,7 @@ Form POSTs to a Google Apps Script Web App, which appends a row to the
 16 columns). The endpoint is set once in `index.html`:
 
 ```js
-const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/<DEPLOYMENT-ID>/exec"; // line ~736
+const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/<DEPLOYMENT-ID>/exec";
 ```
 
 The Apps Script also lives in that sheet (**Extensions → Apps script**) and pins the target
@@ -21,8 +21,9 @@ deployments → pencil → **New version** → Deploy (URL stays the same).
 
 Everything is one file, `index.html` — no build step. Common tweaks:
 
-- **Event copy** — hero schedule panel and availability notes
-- **Expertise options** — the `<select>` and chip labels in section 02
+- **Next event** — search `data-until`: the line in the hero and the date option in the form. Change the date, text and link for each new event; both hide themselves once that date passes
+- **Video** — `video/hackathon-recap.mp4`, with its still image in `img/hackathon-recap-poster.jpg`
+- **Expertise options** — the `<select>` and chip labels in the form
 - **Theme** — CSS variables at the top (`--paper`, `--blue`, `--ink`, …)
 
 ## Deploy

@@ -3,11 +3,11 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Judge &amp; Mentor Interest — Build City</title>
-<meta name="description" content="Apply to judge or mentor at Build City hackathons in New York. Live demos, working products, and the builders shaping what's next." />
+<title>Judge or mentor at a Build City hackathon</title>
+<meta name="description" content="Builders make something in a day or an evening, then demo it live. Apply to judge or mentor at our hackathons in New York." />
 <meta name="theme-color" content="#E9E1CD" />
-<meta property="og:title" content="Judge &amp; Mentor Interest — Build City" />
-<meta property="og:description" content="Front-row seat to what's being built. Apply to judge or mentor at the next Build City hackathon." />
+<meta property="og:title" content="Judge or mentor at a Build City hackathon" />
+<meta property="og:description" content="Builders make something in a day or an evening, then demo it live. Apply to judge or mentor at our hackathons in New York." />
 <meta property="og:type" content="website" />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%230667DC'/><rect x='26' y='26' width='48' height='48' fill='%23F7F3EA'/></svg>" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -79,20 +79,6 @@
   .hero .grid{display:grid;gap:28px}
   .hero .sub{font-size:15.5px;color:var(--soft);max-width:34em;margin:16px 0 18px}
   .hero .small{font-size:12.5px;color:var(--muted);margin-top:10px}
-  .spec{
-    border:2px solid var(--ink);background:var(--card);align-self:start;
-  }
-  .spec .spec-head{
-    padding:10px 14px;border-bottom:2px solid var(--ink);
-    font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);
-  }
-  .spec ol{list-style:none;margin:0;padding:0}
-  .spec li{
-    display:flex;gap:14px;padding:9px 14px;border-bottom:1px solid var(--line);font-size:13px;
-  }
-  .spec li:last-child{border-bottom:none}
-  .spec li b{flex:none;width:64px;color:var(--blue);font-weight:600}
-  .spec li span{color:var(--soft)}
   @media(min-width:860px){
     .hero .grid{grid-template-columns:1.15fr 1fr;align-items:center;gap:40px}
   }
@@ -102,32 +88,19 @@
   .head a{font-size:13px;font-weight:600}
   .lede{color:var(--soft);max-width:40em;margin-bottom:22px}
 
-  /* ---------- cards ---------- */
-  .cards{display:grid;gap:12px;grid-template-columns:1fr}
-  @media(min-width:860px){.cards{grid-template-columns:repeat(3,1fr)}}
-  .card{background:var(--card);border:2px solid var(--ink);padding:16px 18px;display:flex;flex-direction:column}
-  .card h3{margin-bottom:4px}
-  .card .when{font-size:12.5px;font-weight:600;color:var(--blue);margin-bottom:10px}
-  .card p{font-size:14px;color:var(--soft)}
-
-  /* ---------- proof band ---------- */
-  .proof{background:var(--blue);color:var(--on-blue);margin-top:38px;padding:30px 0 20px}
-  .proof .nums{display:grid;gap:18px;grid-template-columns:1fr}
-  @media(min-width:640px){.proof .nums{grid-template-columns:repeat(3,1fr)}}
-  .proof .n{font-family:var(--head);font-weight:700;font-size:56px;line-height:1;letter-spacing:-.03em}
-  .proof .l{font-size:13.5px;margin-top:6px;max-width:22em}
-  .proof .src{font-size:11.5px;opacity:.8;margin-top:18px}
+  /* ---------- recap video ---------- */
+  .recap{margin:0}
+  .recap video{display:block;width:100%;height:auto;aspect-ratio:16/9;border:2px solid var(--ink);background:var(--ink)}
+  .recap figcaption{font-size:12.5px;color:var(--muted);margin-top:8px}
 
   /* ---------- rubric rows ---------- */
   .rubric{border:2px solid var(--ink);background:var(--card)}
-  .rubric .row{display:grid;grid-template-columns:56px 240px 1fr;gap:14px;align-items:baseline;padding:14px 18px;border-bottom:2px solid var(--ink)}
+  .rubric .row{display:grid;grid-template-columns:280px 1fr;gap:14px;align-items:baseline;padding:12px 18px;border-bottom:1px solid var(--line)}
   .rubric .row:last-child{border-bottom:none}
-  .rubric .num{font-family:var(--head);font-weight:700;font-size:24px;color:var(--blue);line-height:1}
   .rubric .name{font-family:var(--head);font-weight:700;font-size:15px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.25}
   .rubric .desc{font-size:13.5px;color:var(--soft)}
   @media(max-width:760px){
-    .rubric .row{grid-template-columns:44px 1fr;gap:2px 14px;padding:12px 14px}
-    .rubric .desc{grid-column:2}
+    .rubric .row{grid-template-columns:1fr;gap:2px;padding:12px 14px}
   }
 
   /* ---------- form ---------- */
@@ -141,11 +114,8 @@
   fieldset:last-of-type{margin-bottom:22px}
   legend{
     font-family:var(--head);font-weight:700;font-size:19px;text-transform:uppercase;
-    letter-spacing:-.01em;padding:0;margin-bottom:4px;float:left;width:100%;
+    letter-spacing:-.01em;padding:0;margin-bottom:16px;float:left;width:100%;
   }
-  .fs-tag{display:block;font:600 12px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
-  .fs-sub{color:var(--muted);font-size:13px;margin-bottom:20px;clear:both;padding-top:4px}
-
   .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px;clear:both}
   .fields .full{grid-column:1/-1}
   @media(max-width:620px){.fields{grid-template-columns:1fr}}
@@ -207,6 +177,13 @@
   .radio-opt input:focus-visible + .box{outline:2px solid var(--blue);outline-offset:2px}
   .radio-row.invalid .radio-opt .box{border-color:var(--danger)}
 
+  .chips.invalid ~ .err-msg,.radio-row.invalid ~ .err-msg{display:block}
+
+  /* optional questions */
+  .more{border:2px solid var(--ink);background:#FFFDF6;margin-bottom:26px}
+  .more summary{cursor:pointer;padding:12px 14px;font:600 14px var(--mono)}
+  .more .fields{padding:8px 14px 18px}
+
   .hp{position:absolute;left:-9999px;top:-9999px;height:0;overflow:hidden}
 
   /* submit */
@@ -265,10 +242,9 @@
       <img class="bc" src="img/build-city-logo-blue.png" alt="Build City" width="157" height="36" />
     </a>
     <nav class="main" aria-label="Site">
-      <a href="#why">Why judge</a>
-      <a href="#criteria">The rubric</a>
+      <a href="#criteria">Scoring</a>
       <a href="#faq">FAQ</a>
-      <a href="#apply" class="rsvp">Apply now</a>
+      <a href="#apply" class="rsvp">Apply</a>
     </nav>
   </div>
 </header>
@@ -279,135 +255,26 @@
   <div class="hero">
     <div class="wrap grid">
       <div>
-        <div class="kicker">New York · Judge &amp; Mentor Interest</div>
-        <h1>Judge the next generation of builders.</h1>
+        <div class="kicker">Build City hackathons · New York</div>
+        <h1>Judge our hackathons</h1>
         <p class="sub">
-          Build City runs one-day/night hackathons where founders, developers, students, and
-          creators ship working products — live demos, not slide decks. We're looking for judges and
-          mentors who've been in the arena.
+          Builders make something in a day or an evening, then demo it live.
+          We need judges and mentors for our upcoming events.
         </p>
-        <a class="btn solid" href="#apply">Apply to judge →</a>
-        <a class="btn" href="https://luma.com/1fn0eg53">Upcoming hackathon →</a>
-        <p class="small">One day or one evening · judging certificate + community spotlight · in-person NYC, virtual &amp; hybrid slots open</p>
+        <a class="btn solid" href="#apply">Apply to judge or mentor</a>
+        <!-- Next event. data-until hides it after that date; update the date, text and link for each new event. -->
+        <p class="small" data-until="2027-01-12T21:00:00-05:00">
+          Next up: <a href="https://luma.com/1fn0eg53">Taco Tech Tuesday: Lovable Edition</a>, Tue, Jan 12, 5–9 PM ET
+        </p>
       </div>
-      <div class="spec" aria-label="Schedule for this hackathon">
-        <div class="spec-head">This hackathon · evening schedule</div>
-        <ol>
-          <li><b>5:00 PM</b><span>Doors &amp; check-in — meet the room, teams form</span></li>
-          <li><b>5:15 PM</b><span>Kickoff — build rules, judging criteria, demo format</span></li>
-          <li><b>5:40 PM</b><span>Build — mentors circulate to unblock teams</span></li>
-          <li><b>7:10 PM</b><span>Submission freeze — projects locked</span></li>
-          <li><b>7:15 PM</b><span>Live demos — working product, judged in the room</span></li>
-          <li><b>7:45 PM</b><span>Judges deliberate while the room networks</span></li>
-          <li><b>7:55 PM</b><span>Winners announced, certificates presented</span></li>
-          <li><b>8:00–9:00 PM</b><span>Networking</span></li>
-        </ol>
-      </div>
+      <figure class="recap">
+        <video controls playsinline preload="metadata" width="1280" height="720"
+          poster="img/hackathon-recap-poster.jpg" src="video/hackathon-recap.mp4"
+          aria-label="24-second recap of the Build City hackathon in November 2026"></video>
+        <figcaption>Our November hackathon in 24 seconds</figcaption>
+      </figure>
     </div>
   </div>
-
-  <!-- ================= WHY ================= -->
-  <section id="why">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <div class="kicker">01 / Why join the panel</div>
-          <h2>More than a scoring badge.</h2>
-        </div>
-      </div>
-      <p class="lede">
-        Judges at Build City are part of the show — you talk to teams during the build, watch the
-        demos live, and your name goes on the winners.
-      </p>
-      <div class="cards">
-        <div class="card">
-          <h3>Shape what gets built</h3>
-          <div class="when">direct leverage</div>
-          <p>Your feedback lands the same night teams demo. Judges routinely redirect a product's next iteration.</p>
-        </div>
-        <div class="card">
-          <h3>Room full of operators</h3>
-          <div class="when">the NYC builder network</div>
-          <p>Builders, founders, investors, and sponsors share the floor. Judging puts you at the center of it.</p>
-        </div>
-        <div class="card">
-          <h3>Front-row to innovation</h3>
-          <div class="when">before it's mainstream</div>
-          <p>See what teams ship with the newest tools — AI app builders, on-chain rails, and whatever's next.</p>
-        </div>
-        <div class="card">
-          <h3>Official recognition</h3>
-          <div class="when">certificate + spotlight</div>
-          <p>Every judge receives a judging certificate, a spotlight in the community recap, and invites to future events.</p>
-        </div>
-        <div class="card">
-          <h3>Light commitment</h3>
-          <div class="when">one day or evening, 30–45 min judging</div>
-          <p>Judging happens in a focused window while the room networks. No weeklong review cycles or homework.</p>
-        </div>
-        <div class="card">
-          <h3>Mentor, too</h3>
-          <div class="when">optional add-on</div>
-          <p>Want more than a scoring card? Mentor teams during the build window — scope, product, demo readiness.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================= PROOF BAND ================= -->
-  <div class="proof">
-    <div class="wrap">
-      <div class="nums">
-        <div><div class="n">50+</div><div class="l">builders per event, all levels, teams of up to 4</div></div>
-        <div><div class="n">1</div><div class="l">day or evening — idea lock to working demo, live in the room</div></div>
-        <div><div class="n">45<span style="font-size:28px">min</span></div><div class="l">judging window — deliberate while builders network</div></div>
-      </div>
-      <div class="src">Typical Build City buildathon format · schedule varies by event</div>
-    </div>
-  </div>
-
-  <!-- ================= CRITERIA ================= -->
-  <section id="criteria">
-    <div class="wrap">
-      <div class="head">
-        <div>
-          <div class="kicker">02 / The rubric</div>
-          <h2>What we score projects on.</h2>
-        </div>
-      </div>
-      <p class="lede">
-        Every demo is scored on five axes. When you apply, tell us which of these you weigh heaviest —
-        that's how we balance the panel.
-      </p>
-      <div class="rubric">
-        <div class="row">
-          <span class="num">01</span>
-          <span class="name">Innovation &amp; originality</span>
-          <span class="desc">Is this a genuinely new idea, or a fresh take on an old problem? Novelty of approach counts, not just novelty of tech.</span>
-        </div>
-        <div class="row">
-          <span class="num">02</span>
-          <span class="name">Execution &amp; working demo</span>
-          <span class="desc">Does it actually run? A scrappy product that works beats a polished deck that doesn't. Live demos only.</span>
-        </div>
-        <div class="row">
-          <span class="num">03</span>
-          <span class="name">Problem &amp; user fit</span>
-          <span class="desc">Is this a real problem for a real user? Does the solution match who it's for and why it matters?</span>
-        </div>
-        <div class="row">
-          <span class="num">04</span>
-          <span class="name">Craft &amp; design</span>
-          <span class="desc">Attention to UX, interface, and the details that make a demo feel finished rather than assembled.</span>
-        </div>
-        <div class="row">
-          <span class="num">05</span>
-          <span class="name">Story &amp; pitch</span>
-          <span class="desc">Can the team tell you who it's for, what it does, and why it matters in one breath — then show you?</span>
-        </div>
-      </div>
-    </div>
-  </section>
 
   <!-- ================= FORM ================= -->
   <section id="apply">
@@ -415,59 +282,42 @@
       <div class="form-shell">
 
         <div class="form-intro">
-          <div class="kicker">03 / Apply</div>
-          <h2>Judge &amp; mentor interest form</h2>
-          <p style="margin-top:8px">Takes about 5 minutes. Organizers review every application and reach out within a few days of submission.</p>
+          <h2>Apply</h2>
+          <p style="margin-top:8px">Fields marked <span class="req">*</span> are required. One application covers all our future hackathons.</p>
         </div>
 
         <div id="formAlert" class="form-alert" role="alert"></div>
 
         <form id="judgeForm" novalidate>
 
-          <!-- ============ 01 CONTACT ============ -->
+          <!-- ============ 1 ABOUT YOU ============ -->
           <fieldset>
-            <span class="fs-tag">01 / Contact information</span>
-            <legend>Contact information</legend>
-            <p class="fs-sub">How the organizing team reaches you about panel assignments.</p>
+            <legend>1. About you</legend>
             <div class="fields">
               <div class="field">
                 <label for="fullName">Full name <span class="req">*</span></label>
-                <input type="text" id="fullName" name="full_name" placeholder="Ada Lovelace" required autocomplete="name" />
+                <input type="text" id="fullName" name="full_name" required autocomplete="name" />
                 <p class="err-msg">Please enter your full name.</p>
               </div>
               <div class="field">
                 <label for="email">Email <span class="req">*</span></label>
-                <input type="email" id="email" name="email" placeholder="you@company.com" required autocomplete="email" />
+                <input type="email" id="email" name="email" required autocomplete="email" />
                 <p class="err-msg">Please enter a valid email address.</p>
               </div>
               <div class="field">
                 <label for="phone">Phone <span class="req">*</span></label>
-                <input type="tel" id="phone" name="phone" placeholder="+1 (555) 000-0000" required autocomplete="tel" />
+                <input type="tel" id="phone" name="phone" required autocomplete="tel" />
                 <p class="err-msg">Please enter a phone number we can reach you at on event day.</p>
               </div>
               <div class="field">
-                <label for="orgTitle">Organization / title <span class="req">*</span></label>
-                <input type="text" id="orgTitle" name="organization_title" placeholder="Acme Ventures — Partner, or Independent Engineer" required />
-                <p class="err-msg">Please tell us where you work and in what role.</p>
+                <label for="orgTitle">Company and role <span class="req">*</span></label>
+                <input type="text" id="orgTitle" name="organization_title" placeholder="Acme, engineer" required />
+                <p class="err-msg">Please tell us where you work and what you do.</p>
               </div>
-              <div class="field full">
-                <label for="links">LinkedIn / portfolio <span class="opt">(optional)</span></label>
-                <input type="url" id="links" name="linkedin_portfolio" placeholder="https://linkedin.com/in/you · https://yourwork.dev" />
-                <p class="hint">One or both. Anything that shows us your work.</p>
-              </div>
-            </div>
-          </fieldset>
-
-          <!-- ============ 02 BACKGROUND ============ -->
-          <fieldset>
-            <span class="fs-tag">02 / Professional background</span>
-            <legend>Professional background</legend>
-            <p class="fs-sub">We use this to build a balanced panel across technical and business tracks.</p>
-            <div class="fields">
               <div class="field">
-                <label for="expertisePrimary">Primary domain expertise <span class="req">*</span></label>
+                <label for="expertisePrimary">Main expertise <span class="req">*</span></label>
                 <select id="expertisePrimary" name="expertise_primary" required>
-                  <option value="" disabled selected>Select your strongest domain</option>
+                  <option value="" disabled selected>Select one</option>
                   <option>Software Development</option>
                   <option>AI / Machine Learning</option>
                   <option>Data Science &amp; Analytics</option>
@@ -482,10 +332,85 @@
                   <option>Marketing &amp; Community</option>
                   <option>Other</option>
                 </select>
-                <p class="err-msg">Pick the domain you know deepest.</p>
+                <p class="err-msg">Please pick one.</p>
               </div>
               <div class="field">
-                <label for="priorJudging">Prior judging or mentoring experience</label>
+                <label for="links">LinkedIn or portfolio <span class="opt">(optional)</span></label>
+                <input type="url" id="links" name="linkedin_portfolio" placeholder="https://" />
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ============ 2 AVAILABILITY ============ -->
+          <fieldset>
+            <legend>2. When and how</legend>
+            <div class="fields">
+              <div class="field full">
+                <label>When could you join us? <span class="req">*</span> <span class="opt">(pick any)</span></label>
+                <div class="chips" id="availabilityChips">
+                  <label class="chip" data-until="2027-01-12T21:00:00-05:00"><input type="checkbox" name="availability" value="Jan 12, 2027 event (5–9 PM)" /><span>Jan 12, 5–9 PM</span></label>
+                  <label class="chip"><input type="checkbox" name="availability" value="Weekday daytime (9 AM–6 PM)" /><span>Weekdays, 9 AM–6 PM</span></label>
+                  <label class="chip"><input type="checkbox" name="availability" value="Weekday evenings (5–9 PM)" /><span>Weekday evenings, 5–9 PM</span></label>
+                  <label class="chip"><input type="checkbox" name="availability" value="Weekends" /><span>Weekends</span></label>
+                  <label class="chip"><input type="checkbox" name="availability" value="Flexible / varies" /><span>It varies, ask me</span></label>
+                </div>
+                <p class="err-msg" id="availErr">Please pick at least one.</p>
+              </div>
+              <div class="field full">
+                <label>In person or remote? <span class="req">*</span></label>
+                <div class="radio-row" id="formatRow">
+                  <label class="radio-opt">
+                    <input type="radio" name="judging_format" value="In-person (NYC)" />
+                    <span class="box"><b>In person, NYC</b></span>
+                  </label>
+                  <label class="radio-opt">
+                    <input type="radio" name="judging_format" value="Virtual" />
+                    <span class="box"><b>Remote</b></span>
+                  </label>
+                  <label class="radio-opt">
+                    <input type="radio" name="judging_format" value="Hybrid" />
+                    <span class="box"><b>Either</b></span>
+                  </label>
+                </div>
+                <p class="err-msg" id="formatErr">Please pick one.</p>
+              </div>
+              <div class="field full">
+                <label>Want to mentor teams while they build, too? <span class="req">*</span></label>
+                <div class="radio-row two" id="mentorRow">
+                  <label class="radio-opt">
+                    <input type="radio" name="willing_to_mentor" value="Yes" />
+                    <span class="box"><b>Yes</b></span>
+                  </label>
+                  <label class="radio-opt">
+                    <input type="radio" name="willing_to_mentor" value="No" />
+                    <span class="box"><b>No, just judging</b></span>
+                  </label>
+                </div>
+                <p class="err-msg" id="mentorErr">Please pick yes or no.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ============ 3 WHY YOU ============ -->
+          <fieldset>
+            <legend>3. Why you?</legend>
+            <div class="fields">
+              <div class="field full">
+                <label for="whyJudge">What would make you a good judge? <span class="req">*</span></label>
+                <textarea id="whyJudge" name="why_strong_judge" maxlength="1500" required
+                  placeholder="A sentence or two is plenty."></textarea>
+                <div class="char-count"><span id="whyCount">0</span>/1500</div>
+                <p class="err-msg">Please write a sentence or two.</p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ============ OPTIONAL ============ -->
+          <details class="more">
+            <summary>Tell us more (optional)</summary>
+            <div class="fields">
+              <div class="field full">
+                <label for="priorJudging">Have you judged or mentored before?</label>
                 <select id="priorJudging" name="prior_judging">
                   <option value="" disabled selected>Select one</option>
                   <option>This would be my first time</option>
@@ -494,10 +419,9 @@
                   <option>Mentored teams, but never judged</option>
                   <option>Regularly judge and mentor</option>
                 </select>
-                <p class="hint">First-timers welcome — the rubric keeps it fair.</p>
               </div>
               <div class="field full">
-                <label>Secondary domain expertise <span class="opt">(select all that apply)</span></label>
+                <label>Other areas you know well</label>
                 <div class="chips" id="secondaryChips">
                   <label class="chip"><input type="checkbox" name="expertise_secondary" value="Software Development" /><span>Software Dev</span></label>
                   <label class="chip"><input type="checkbox" name="expertise_secondary" value="AI / ML" /><span>AI / ML</span></label>
@@ -514,92 +438,21 @@
                 </div>
               </div>
               <div class="field full">
-                <label for="experience">Relevant technical or industry experience</label>
-                <textarea id="experience" name="relevant_experience" maxlength="1500"
-                  placeholder="A few lines on what you've built, shipped, led, or invested in — and anything teams at this event would benefit from."></textarea>
+                <label for="availNotes">Dates or times that work best</label>
+                <input type="text" id="availNotes" name="availability_notes" placeholder="Weeknights after 6 PM" />
+              </div>
+              <div class="field full">
+                <label for="experience">Experience teams could learn from</label>
+                <textarea id="experience" name="relevant_experience" maxlength="1500"></textarea>
                 <div class="char-count"><span id="expCount">0</span>/1500</div>
               </div>
-            </div>
-          </fieldset>
-
-          <!-- ============ 03 PARTICIPATION ============ -->
-          <fieldset>
-            <span class="fs-tag">03 / Event participation</span>
-            <legend>Event participation</legend>
-            <p class="fs-sub">Events run a single day or evening: doors and check-in, kickoff, build window, demos, judging, and networking.</p>
-            <div class="fields">
               <div class="field full">
-                <label>Your availability — time blocks <span class="req">*</span></label>
-                <div class="chips" id="availabilityChips">
-                  <label class="chip"><input type="checkbox" name="availability" value="Morning (before 12 PM)" /><span>Morning</span></label>
-                  <label class="chip"><input type="checkbox" name="availability" value="Afternoon (12–5 PM)" /><span>Afternoon</span></label>
-                  <label class="chip"><input type="checkbox" name="availability" value="Evening (5–9 PM)" /><span>Evening</span></label>
-                  <label class="chip"><input type="checkbox" name="availability" value="Night (after 9 PM)" /><span>Night</span></label>
-                  <label class="chip"><input type="checkbox" name="availability" value="Full event" /><span>Full event</span></label>
-                  <label class="chip"><input type="checkbox" name="availability" value="Flexible / varies" /><span>Flexible / varies</span></label>
-                </div>
-                <p class="err-msg" id="availErr">Select at least one time block.</p>
-              </div>
-              <div class="field full">
-                <label for="availNotes">Specific time blocks you can commit to <span class="opt">(optional)</span></label>
-                <input type="text" id="availNotes" name="availability_notes" placeholder="e.g. Weeknights after 6 PM ET; Jan 12 confirmed; weekends free" />
-              </div>
-              <div class="field full">
-                <label>Preferred judging format <span class="req">*</span></label>
-                <div class="radio-row" id="formatRow">
-                  <label class="radio-opt">
-                    <input type="radio" name="judging_format" value="In-person (NYC)" />
-                    <span class="box"><b>In-person</b><small>On-site in New York City</small></span>
-                  </label>
-                  <label class="radio-opt">
-                    <input type="radio" name="judging_format" value="Virtual" />
-                    <span class="box"><b>Virtual</b><small>Remote judging via stream</small></span>
-                  </label>
-                  <label class="radio-opt">
-                    <input type="radio" name="judging_format" value="Hybrid" />
-                    <span class="box"><b>Hybrid</b><small>Mix of both, event-dependent</small></span>
-                  </label>
-                </div>
-                <p class="err-msg" id="formatErr">Choose a judging format.</p>
-              </div>
-              <div class="field full">
-                <label>Willing to mentor teams before judging? <span class="req">*</span></label>
-                <div class="radio-row two" id="mentorRow">
-                  <label class="radio-opt">
-                    <input type="radio" name="willing_to_mentor" value="Yes" />
-                    <span class="box"><b>Yes</b><small>Circulate during the build window</small></span>
-                  </label>
-                  <label class="radio-opt">
-                    <input type="radio" name="willing_to_mentor" value="No" />
-                    <span class="box"><b>No</b><small>Judging only</small></span>
-                  </label>
-                </div>
-                <p class="err-msg" id="mentorErr">Let us know yes or no.</p>
-              </div>
-            </div>
-          </fieldset>
-
-          <!-- ============ 04 MOTIVATION ============ -->
-          <fieldset>
-            <span class="fs-tag">04 / Motivation &amp; fit</span>
-            <legend>Motivation &amp; fit</legend>
-            <p class="fs-sub">The part we read closest. Specific beats generic.</p>
-            <div class="fields">
-              <div class="field full">
-                <label for="whyJudge">What makes you a strong judge for this hackathon? <span class="req">*</span></label>
-                <textarea id="whyJudge" name="why_strong_judge" maxlength="1500" required
-                  placeholder="Your lens: what you've shipped, judged, or backed that helps you call a great demo from a good one in minutes."></textarea>
-                <div class="char-count"><span id="whyCount">0</span>/1500</div>
-                <p class="err-msg">A sentence or two is all we need.</p>
-              </div>
-              <div class="field full">
-                <label for="valuedAspects">What aspects of innovation or execution do you value most?</label>
-                <textarea id="valuedAspects" name="valued_aspects" maxlength="1500"
-                  placeholder="e.g. Working product over polish; contrarian problem choice; teams that scope to what they can actually finish in one night."></textarea>
+                <label for="valuedAspects">What do you look for in a good project?</label>
+                <textarea id="valuedAspects" name="valued_aspects" maxlength="1500"></textarea>
                 <div class="char-count"><span id="valCount">0</span>/1500</div>
               </div>
             </div>
-          </fieldset>
+          </details>
 
           <!-- honeypot -->
           <div class="hp" aria-hidden="true">
@@ -610,8 +463,8 @@
           <div class="form-footer">
             <button type="submit" class="btn-submit" id="submitBtn">Submit application</button>
             <p class="privacy-note">
-              Your details are shared only with the Build City organizing team for judge and mentor
-              selection, and to contact you about this and future events. No spam, no lists.
+              Only the Build City organizing team sees your details. We use them to pick judges and
+              mentors, and to contact you about this and future events.
             </p>
           </div>
         </form>
@@ -620,7 +473,7 @@
         <div id="successPanel" role="status">
           <div class="mark" aria-hidden="true">✓</div>
           <h3 id="successTitle">Application received.</h3>
-          <p id="successBody">Thanks — the Build City organizing team will review your application and get back to you within a few days.</p>
+          <p id="successBody">Thanks for applying. We'll review it and get back to you within a few days.</p>
           <button type="button" class="btn" id="againBtn">Submit another response</button>
         </div>
 
@@ -628,39 +481,44 @@
     </div>
   </section>
 
+  <!-- ================= CRITERIA ================= -->
+  <section id="criteria">
+    <div class="wrap">
+      <div class="head"><h2>How we score projects</h2></div>
+      <div class="rubric">
+        <div class="row"><span class="name">Innovation &amp; originality</span><span class="desc">Is the idea or the approach new?</span></div>
+        <div class="row"><span class="name">Execution &amp; working demo</span><span class="desc">Does it run, live, in the room?</span></div>
+        <div class="row"><span class="name">Problem &amp; user fit</span><span class="desc">Is it a real problem for a real user?</span></div>
+        <div class="row"><span class="name">Craft &amp; design</span><span class="desc">Is it easy to use, with the details taken care of?</span></div>
+        <div class="row"><span class="name">Story &amp; pitch</span><span class="desc">Can the team say who it's for and why it matters?</span></div>
+      </div>
+    </div>
+  </section>
+
   <!-- ================= FAQ ================= -->
   <section id="faq">
     <div class="wrap">
-      <div class="head">
-        <div>
-          <div class="kicker">04 / FAQ</div>
-          <h2>Before you apply.</h2>
-        </div>
-      </div>
-      <div class="faq" style="max-width:760px">
+      <div class="head"><h2>FAQ</h2></div>
+      <div class="faq">
         <details>
-          <summary>Do I need prior hackathon judging experience?</summary>
-          <p class="faq-body">No. We pair first-time judges with experienced ones and share the rubric before demos start. Domain expertise and a willingness to give direct, kind feedback matter more than a judging résumé.</p>
+          <summary>How much time does it take?</summary>
+          <p class="faq-body">Judging takes about 30–45 minutes, on the day of the event. If you're also mentoring, plan to arrive about 90 minutes before demos.</p>
         </details>
         <details>
-          <summary>What's the actual time commitment?</summary>
-          <p class="faq-body">One day or one evening, depending on the event. The judging window itself is roughly 30–45 minutes while teams network. If you opt in to mentoring, arrive by the build window — about 90 minutes before demos.</p>
+          <summary>Do I need judging experience?</summary>
+          <p class="faq-body">No. We pair first-time judges with experienced ones and share the scoring guide before demos start.</p>
         </details>
         <details>
-          <summary>Can I judge and mentor at the same event?</summary>
-          <p class="faq-body">Yes — select "Yes" on mentoring and we'll schedule your mentor rounds before the submission freeze so there's no conflict with judging.</p>
+          <summary>What do judges get?</summary>
+          <p class="faq-body">A judging certificate, a mention in our community recap, and invites to future events.</p>
         </details>
         <details>
-          <summary>Do judges get to see projects before demos?</summary>
-          <p class="faq-body">You'll get the submission list (project name, one-line description, team, demo link) right after the submission freeze. Everything else happens live in the room.</p>
+          <summary>Do you cover travel?</summary>
+          <p class="faq-body">Not right now. If you're not in New York, you can apply to judge remotely.</p>
         </details>
         <details>
-          <summary>Is travel reimbursed?</summary>
-          <p class="faq-body">Not at this time. All events are in New York City and easily reachable by transit. Virtual judging slots are available if you're remote.</p>
-        </details>
-        <details>
-          <summary>What happens after I submit?</summary>
-          <p class="faq-body">The organizing team reviews applications on a rolling basis and confirms panel assignments by email a week or so before each event. Your application stays on file for future hackathons unless you ask us to remove it.</p>
+          <summary>What happens after I apply?</summary>
+          <p class="faq-body">We confirm judges by email about a week before each event. We keep your application on file for future hackathons unless you ask us to remove it.</p>
         </details>
       </div>
     </div>
@@ -674,7 +532,7 @@
       <a href="https://x.com/buidlcity">X @buidlcity</a>
       <a href="https://www.instagram.com/build__city">Instagram</a>
     </div>
-    <div class="fine">Build City · a community of builders in New York — research, collaborate, build and hang out.</div>
+    <div class="fine">Build City · a community of builders in New York</div>
   </div>
 </footer>
 
@@ -741,6 +599,11 @@ function doPost(e) {
 const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Udtjo6Wpm3LUwTDUN6qrGpBrxbm2oFDgP-E91rsnVGnzo9nWaPM9hHHA/exec";
 
 (function () {
+  /* ---- hide anything about an event once it's over ---- */
+  document.querySelectorAll("[data-until]").forEach((el) => {
+    if (Date.now() > Date.parse(el.dataset.until)) el.remove();
+  });
+
   const form = document.getElementById("judgeForm");
   const alertBox = document.getElementById("formAlert");
   const submitBtn = document.getElementById("submitBtn");
