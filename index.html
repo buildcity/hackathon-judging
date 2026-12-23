@@ -179,7 +179,7 @@
 
   .chips.invalid ~ .err-msg,.radio-row.invalid ~ .err-msg{display:block}
 
-  /* optional questions */
+  /* "Tell us more" dropdown */
   .more{border:2px solid var(--ink);background:#FFFDF6;margin-bottom:26px}
   .more summary{cursor:pointer;padding:12px 14px;font:600 14px var(--mono)}
   .more .fields{padding:8px 14px 18px}
@@ -405,13 +405,13 @@
             </div>
           </fieldset>
 
-          <!-- ============ OPTIONAL ============ -->
-          <details class="more">
-            <summary>Tell us more (optional)</summary>
+          <!-- ============ TELL US MORE (required) ============ -->
+          <details class="more" id="more">
+            <summary>Tell us more <span class="req">*</span></summary>
             <div class="fields">
               <div class="field full">
-                <label for="priorJudging">Have you judged or mentored before?</label>
-                <select id="priorJudging" name="prior_judging">
+                <label for="priorJudging">Have you judged or mentored before? <span class="req">*</span></label>
+                <select id="priorJudging" name="prior_judging" required>
                   <option value="" disabled selected>Select one</option>
                   <option>This would be my first time</option>
                   <option>Judged 1–2 hackathons</option>
@@ -419,9 +419,10 @@
                   <option>Mentored teams, but never judged</option>
                   <option>Regularly judge and mentor</option>
                 </select>
+                <p class="err-msg">Please pick one.</p>
               </div>
               <div class="field full">
-                <label>Other areas you know well</label>
+                <label>Other areas you know well <span class="req">*</span> <span class="opt">(pick any)</span></label>
                 <div class="chips" id="secondaryChips">
                   <label class="chip"><input type="checkbox" name="expertise_secondary" value="Software Development" /><span>Software Dev</span></label>
                   <label class="chip"><input type="checkbox" name="expertise_secondary" value="AI / ML" /><span>AI / ML</span></label>
@@ -435,21 +436,15 @@
                   <label class="chip"><input type="checkbox" name="expertise_secondary" value="Cloud / DevOps" /><span>Cloud</span></label>
                   <label class="chip"><input type="checkbox" name="expertise_secondary" value="Marketing / Community" /><span>Marketing</span></label>
                   <label class="chip"><input type="checkbox" name="expertise_secondary" value="Hardware / IoT" /><span>Hardware</span></label>
+                  <label class="chip"><input type="checkbox" name="expertise_secondary" value="None" /><span>None of these</span></label>
                 </div>
+                <p class="err-msg">Please pick at least one.</p>
               </div>
               <div class="field full">
-                <label for="availNotes">Dates or times that work best</label>
-                <input type="text" id="availNotes" name="availability_notes" placeholder="Weeknights after 6 PM" />
-              </div>
-              <div class="field full">
-                <label for="experience">Experience teams could learn from</label>
-                <textarea id="experience" name="relevant_experience" maxlength="1500"></textarea>
+                <label for="experience">Experience teams could learn from <span class="req">*</span></label>
+                <textarea id="experience" name="relevant_experience" maxlength="1500" required></textarea>
                 <div class="char-count"><span id="expCount">0</span>/1500</div>
-              </div>
-              <div class="field full">
-                <label for="valuedAspects">What do you look for in a good project?</label>
-                <textarea id="valuedAspects" name="valued_aspects" maxlength="1500"></textarea>
-                <div class="char-count"><span id="valCount">0</span>/1500</div>
+                <p class="err-msg">Please write a sentence or two.</p>
               </div>
             </div>
           </details>
@@ -610,7 +605,7 @@ const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Ud
   const successPanel = document.getElementById("successPanel");
 
   /* ---- char counters ---- */
-  [["experience", "expCount"], ["whyJudge", "whyCount"], ["valuedAspects", "valCount"]].forEach(([id, cnt]) => {
+  [["experience", "expCount"], ["whyJudge", "whyCount"]].forEach(([id, cnt]) => {
     const el = document.getElementById(id), out = document.getElementById(cnt);
     el.addEventListener("input", () => { out.textContent = el.value.length; });
   });
@@ -622,6 +617,7 @@ const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Ud
   });
   form.addEventListener("change", (e) => {
     if (e.target.name === "availability") document.getElementById("availabilityChips").classList.remove("invalid");
+    if (e.target.name === "expertise_secondary") document.getElementById("secondaryChips").classList.remove("invalid");
     if (e.target.name === "judging_format") document.getElementById("formatRow").classList.remove("invalid");
     if (e.target.name === "willing_to_mentor") document.getElementById("mentorRow").classList.remove("invalid");
     const sel = e.target.closest(".field");
@@ -665,6 +661,20 @@ const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Ud
 
     mark(document.getElementById("whyJudge"), document.getElementById("whyJudge").value.trim().length < 10);
 
+    const prior = document.getElementById("priorJudging");
+    mark(prior, !prior.value);
+
+    const otherChecked = document.querySelectorAll('#secondaryChips input:checked').length > 0;
+    document.getElementById("secondaryChips").classList.toggle("invalid", !otherChecked);
+    if (!otherChecked && !firstBad) firstBad = document.getElementById("secondaryChips");
+
+    const experience = document.getElementById("experience");
+    mark(experience, experience.value.trim().length < 10);
+
+    // open the dropdown if something inside it still needs an answer
+    const more = document.getElementById("more");
+    if (more.querySelector(".invalid")) more.open = true;
+
     if (firstBad) {
       firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
       const focusable = firstBad.querySelector("input,select,textarea") || firstBad;
@@ -703,11 +713,11 @@ const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Ud
       relevant_experience: val("experience") || "—",
       prior_judging: val("priorJudging") || "Not specified",
       availability: checked("availability"),
-      availability_notes: val("availNotes") || "—",
+      availability_notes: "—", // no longer asked; keeps the sheet column
       judging_format: radio("judging_format"),
       willing_to_mentor: radio("willing_to_mentor"),
       why_strong_judge: val("whyJudge"),
-      valued_aspects: val("valuedAspects") || "—",
+      valued_aspects: "—", // no longer asked; keeps the sheet column
       submitted_at: new Date().toISOString(),
     };
 
@@ -751,7 +761,7 @@ const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Ud
 
   document.getElementById("againBtn").addEventListener("click", () => {
     form.reset();
-    ["expCount", "whyCount", "valCount"].forEach(id => document.getElementById(id).textContent = "0");
+    ["expCount", "whyCount"].forEach(id => document.getElementById(id).textContent = "0");
     successPanel.style.display = "none";
     form.style.display = "block";
     submitBtn.disabled = false;
