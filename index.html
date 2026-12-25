@@ -79,6 +79,13 @@
   .hero .grid{display:grid;gap:28px}
   .hero .sub{font-size:15.5px;color:var(--soft);max-width:34em;margin:16px 0 18px}
   .hero .small{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .next-up{
+    display:inline-block;margin-top:14px;padding:9px 14px;
+    background:var(--blue-soft);border:2px solid var(--blue);
+    font-size:13px;color:var(--ink);
+  }
+  .next-up b{color:var(--blue)}
+  .next-up a{font-weight:600}
   @media(min-width:860px){
     .hero .grid{grid-template-columns:1.15fr 1fr;align-items:center;gap:40px}
   }
@@ -256,15 +263,16 @@
     <div class="wrap grid">
       <div>
         <div class="kicker">Build City hackathons · New York</div>
-        <h1>Judge our hackathons</h1>
+        <h1>Come judge what New York builds in a night.</h1>
         <p class="sub">
-          Builders make something in a day or an evening, then demo it live.
-          We need judges and mentors for our upcoming events.
+          Builders make something in a day — or an evening — then demo it live in front of
+          everyone. We're looking for judges and mentors who've shipped things themselves and
+          know how rare a real, working demo is.
         </p>
         <a class="btn solid" href="#apply">Apply to judge or mentor</a>
         <!-- Next event. data-until hides it after that date; update the date, text and link for each new event. -->
-        <p class="small" data-until="2027-01-12T21:00:00-05:00">
-          Next up: <a href="https://luma.com/1fn0eg53">Taco Tech Tuesday: Lovable Edition</a>, Tue, Jan 12, 5–9 PM ET
+        <p class="next-up" data-until="2027-01-12T21:00:00-05:00">
+          Next up: <a href="https://luma.com/1fn0eg53"><b>Taco Tech Tuesday: Lovable Edition</b></a>, Tue, Jan 12, 5–9 PM ET
         </p>
       </div>
       <figure class="recap">
@@ -283,7 +291,7 @@
 
         <div class="form-intro">
           <h2>Apply</h2>
-          <p style="margin-top:8px">Fields marked <span class="req">*</span> are required. One application covers all our future hackathons.</p>
+          <p style="margin-top:8px">Takes about five minutes, and a real person reads every one. Fields marked <span class="req">*</span> are required — one application covers all our future hackathons.</p>
         </div>
 
         <div id="formAlert" class="form-alert" role="alert"></div>
@@ -297,22 +305,22 @@
               <div class="field">
                 <label for="fullName">Full name <span class="req">*</span></label>
                 <input type="text" id="fullName" name="full_name" required autocomplete="name" />
-                <p class="err-msg">Please enter your full name.</p>
+                <p class="err-msg">Just your name — whatever you go by.</p>
               </div>
               <div class="field">
                 <label for="email">Email <span class="req">*</span></label>
                 <input type="email" id="email" name="email" required autocomplete="email" />
-                <p class="err-msg">Please enter a valid email address.</p>
+                <p class="err-msg">That email doesn't look quite right.</p>
               </div>
               <div class="field">
                 <label for="phone">Phone <span class="req">*</span></label>
                 <input type="tel" id="phone" name="phone" required autocomplete="tel" />
-                <p class="err-msg">Please enter a phone number we can reach you at on event day.</p>
+                <p class="err-msg">A number we can actually reach you at on event day.</p>
               </div>
               <div class="field">
                 <label for="orgTitle">Company and role <span class="req">*</span></label>
                 <input type="text" id="orgTitle" name="organization_title" placeholder="Acme, engineer" required />
-                <p class="err-msg">Please tell us where you work and what you do.</p>
+                <p class="err-msg">Where you work, and what you do there.</p>
               </div>
               <div class="field">
                 <label for="expertisePrimary">Main expertise <span class="req">*</span></label>
@@ -332,7 +340,7 @@
                   <option>Marketing &amp; Community</option>
                   <option>Other</option>
                 </select>
-                <p class="err-msg">Please pick one.</p>
+                <p class="err-msg">Whichever one you know best.</p>
               </div>
               <div class="field">
                 <label for="links">LinkedIn or portfolio <span class="opt">(optional)</span></label>
@@ -419,7 +427,7 @@
                   <option>Mentored teams, but never judged</option>
                   <option>Regularly judge and mentor</option>
                 </select>
-                <p class="err-msg">Please pick one.</p>
+                <p class="err-msg">Whichever fits — first time is fine.</p>
               </div>
               <div class="field full">
                 <label>Other areas you know well <span class="req">*</span> <span class="opt">(pick any)</span></label>
@@ -442,7 +450,8 @@
               </div>
               <div class="field full">
                 <label for="experience">Experience teams could learn from <span class="req">*</span></label>
-                <textarea id="experience" name="relevant_experience" maxlength="1500" required></textarea>
+                <textarea id="experience" name="relevant_experience" maxlength="1500" required
+                  placeholder="A few lines on what you've built, shipped, led, or invested in — and anything our teams would run into that you've already been through."></textarea>
                 <div class="char-count"><span id="expCount">0</span>/1500</div>
                 <p class="err-msg">Please write a sentence or two.</p>
               </div>
@@ -458,8 +467,8 @@
           <div class="form-footer">
             <button type="submit" class="btn-submit" id="submitBtn">Submit application</button>
             <p class="privacy-note">
-              Only the Build City organizing team sees your details. We use them to pick judges and
-              mentors, and to contact you about this and future events.
+              Your details go to the Build City organizing team only — for selecting judges and
+              mentors and reaching you about events. No spam, no lists. Promise.
             </p>
           </div>
         </form>
@@ -467,8 +476,8 @@
         <!-- success -->
         <div id="successPanel" role="status">
           <div class="mark" aria-hidden="true">✓</div>
-          <h3 id="successTitle">Application received.</h3>
-          <p id="successBody">Thanks for applying. We'll review it and get back to you within a few days.</p>
+          <h3 id="successTitle">Thanks — got it.</h3>
+          <p id="successBody">Your application is in — a real person will read it, and we'll get back to you within a few days.</p>
           <button type="button" class="btn" id="againBtn">Submit another response</button>
         </div>
 
@@ -752,7 +761,7 @@ const SUBMIT_ENDPOINT = "https://script.google.com/macros/s/AKfycbw-M5NMtVVNR8Ud
   function showSuccess() {
     const name = val("fullName").split(" ")[0] || "there";
     document.getElementById("successTitle").textContent =
-      "Application received, " + name + ".";
+      "Thanks, " + name + " — got it.";
     form.style.display = "none";
     document.getElementById("formAlert").style.display = "none";
     successPanel.style.display = "block";
